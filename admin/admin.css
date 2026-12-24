@@ -348,7 +348,7 @@ form[data-form] .two,.gate-card form>*{width:100%}
 .people li{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.6fr) auto auto auto auto;gap:8px 18px;align-items:center}
 .people li>*{min-width:0;overflow-wrap:anywhere}
 .people a{text-decoration:underline;text-underline-offset:4px}
-@media (max-width:759px){.people li{grid-template-columns:minmax(0,1fr) auto}.people li>span[dir=ltr],.people li>a{grid-column:1}.people .tool{grid-row:1;grid-column:2}}
+@media (max-width:759px){.people li{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:14px 0}.people li>*{grid-column:1/-1;justify-self:start}.people li>b{grid-column:1}.people .tool{grid-row:1;grid-column:2}}
 h1,h2{font-weight:400}
 /* alerts, the app and email */
 .big-step{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding-block:14px 0;border-top:1px solid var(--line)}
