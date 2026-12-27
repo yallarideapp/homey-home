@@ -644,12 +644,16 @@ select,.f input:not([type=checkbox],[type=radio]),.f textarea{width:100%;border:
 
 /* ---------- photos are shown whole ----------
    A product's photo is the picture the shop posted, uncut: in the lists, on its own page and in the bag (Jafar, 27 Dec 2026).
-   --pic is the shape of its place in the lists: the shape most of this shop's photos have. The home page keeps its own shapes. */
+   --pic is the shape of its place in the lists: the shape most of this shop's photos have. The home page follows the same rule: its shapes hold the whole photo. */
 :root{--pic:4/5}
-html:not([data-at=home]) .cell-pic .door>img,html:not([data-at=home]) .cell-pic .door>.noimg{aspect-ratio:var(--pic);height:auto;object-fit:contain}
-html:not([data-at=home]) .cell-in img{object-fit:contain}
+.cell-pic .door>img,.cell-pic .door>.noimg{aspect-ratio:var(--pic);height:auto;object-fit:contain}
+.cell-in img{object-fit:contain}
 #one-img img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
 .thumbs img,.line-img img,.toast img,.to-bag{object-fit:contain}
-html:not([data-at=home]) .cell-pic,#one-img,.thumbs button{clip-path:none}
-html:not([data-at=home]) .cell-pic .drop>img,html:not([data-at=home]) .cell-pic .drop>.noimg{aspect-ratio:var(--pic);height:auto;object-fit:contain}
+.cell-pic,#one-img,.thumbs button{clip-path:none}
+.cell-pic .drop>img,.cell-pic .drop>.noimg{aspect-ratio:var(--pic);height:auto;object-fit:contain}
 .one-pic img{height:auto;aspect-ratio:auto;object-fit:contain}
+/* -- the home page: its shapes hold the whole photo -- */
+.drop>img,.drop>.noimg{aspect-ratio:var(--pic);object-fit:contain}
+.slot img{aspect-ratio:var(--pic);object-fit:contain}
+.print img{object-fit:contain}
