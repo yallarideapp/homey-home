@@ -155,22 +155,24 @@ h1:focus-visible{outline:none}
 .hero{position:relative;background:var(--wall);border-block-end:var(--line);overflow:hidden;overflow:clip}
 .hero-in{display:grid;gap:8px;padding-block:14px 8px}
 .hero-words{position:relative;z-index:1;min-width:0}
-.hero h1{font-size:clamp(33px,9.6vw,44px);line-height:1.2;text-wrap:initial}
+.hero h1{position:relative;font-size:clamp(33px,9.6vw,44px);line-height:1.2;text-wrap:initial}
 .hero .w{display:inline-block;transform-origin:50% 60%}
+/* On a phone the last part of the heading has a line of its own, so the road always has room beside it. */
+@media(max-width:699px){.hero .w-end{display:table}}
 .laid{display:block;width:min(250px,62%);height:9px;margin-block:5px 8px;background:rgba(35,28,21,.13);clip-path:var(--torn)}
 .laid i{display:block;height:100%;background:var(--tape);transform-origin:0 50%}
 [dir=rtl] .laid i{transform-origin:100% 50%}
 .hero-text{font-size:15px;line-height:1.55;margin-block-end:10px;max-width:46ch}
 .hero .btn{min-height:46px;padding-block:5px}
 .hero .btn-line{background:var(--paper)}
-.stage{display:grid;justify-items:center;min-width:0;--side:60vw}
-.scene{position:relative;width:var(--side);aspect-ratio:1;direction:ltr;margin-block-start:calc(var(--side)*-.11)}
+.stage{display:grid;justify-items:center;min-width:0;--side:60vw;--photo:.53;--tall:1.25}
+.scene{position:relative;width:var(--side);aspect-ratio:1;direction:ltr;margin-block-start:calc(var(--side)*(var(--photo)*var(--tall) - .61))}
 .scene>*,.box>*{position:absolute}
 .floor{inset-inline:-16%;bottom:5.4%;height:3px;background:var(--ink)}
 .glow{inset:4% 0 0;opacity:0;background:radial-gradient(circle at 50% 66%,rgba(253,176,16,.75) 0,rgba(253,176,16,.25) 32%,transparent 62%)}
 .box{inset:0;touch-action:pan-y;user-select:none}
 .box-back{left:20.5%;width:59%;top:58.8%;height:5%;background:#6f4f2f}
-.slot{left:23.5%;width:53%;top:-34%;bottom:7%;overflow:hidden}
+.slot{left:calc(50% - var(--photo)*50%);width:calc(var(--photo)*100%);top:-34%;bottom:7%;overflow:hidden}
 .slot img{position:absolute;inset-inline:0;bottom:21.5%;width:100%;aspect-ratio:1;object-fit:cover;border:max(3px,calc(var(--side)*.011)) solid #fff;border-block-end:0;transform-origin:50% 100%}
 .front{top:62%;height:32.4%;width:30.1%;background:var(--kraft)}
 .front::after{content:'';position:absolute;inset-inline:0;top:0;height:max(4px,3.6%);background:repeating-linear-gradient(115deg,var(--kraft-d) 0 2px,var(--kraft-l) 2px 5px);border-block:1px solid var(--kraft-d)}
@@ -218,10 +220,11 @@ h1:focus-visible{outline:none}
 .road-box path{stroke:var(--tape);stroke-width:4}
 .road.is-new{animation:road-in .6s ease backwards}
 @keyframes road-in{from{opacity:0}}
+@media(max-width:899px){.front-b::before{height:20%}}
 .hero.is-short .hero-in,.hero.is-short .hero-words{display:contents}
 .hero.is-short .hero-in{display:flex;flex-direction:column;align-items:stretch}
 .hero.is-short .hero-text{order:3}
-.hero.is-short .road{display:none}
+.hero.is-short .sticker>b{-webkit-line-clamp:1}
 @media(max-width:379px){.hero h1{font-size:32px}.hero-text{font-size:14.5px}.hero .btn{padding-inline:16px}}
 
 /* the offers in piles */
@@ -653,3 +656,7 @@ html:not([data-at=home]) .cell-in img{object-fit:contain}
 html:not([data-at=home]) .cell-pic,#one-img,.thumbs button{clip-path:none}
 html:not([data-at=home]) .cell-pic .drop>img,html:not([data-at=home]) .cell-pic .drop>.noimg{aspect-ratio:var(--pic);height:auto;object-fit:contain}
 .one-pic img{height:auto;aspect-ratio:auto;object-fit:contain}
+/* In the banner the close cut is square. It stands on the edge of the box, 38% above the foot of the scene, and nothing covers it.
+   --photo is its width: `fit()` in stack.js sets it. */
+.stage{--tall:1}
+.slot img{bottom:24.4%}
