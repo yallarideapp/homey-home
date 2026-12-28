@@ -152,18 +152,18 @@ h1:focus-visible{outline:none}
 .parcel{position:fixed;z-index:80;width:22px;height:18px;background:linear-gradient(90deg,transparent 42%,var(--tape) 42% 58%,transparent 58%),var(--kraft);border:2px solid var(--ink);pointer-events:none}
 
 /* banner */
-.hero{position:relative;background:var(--wall);border-block-end:var(--line);overflow:hidden;overflow:clip}
-.hero-in{display:grid;gap:8px;padding-block:14px 8px}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr);min-height:var(--fill,0);background:var(--wall);border-block-end:var(--line);overflow:hidden;overflow:clip}
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr);align-content:space-evenly;gap:8px;padding-block:14px 8px}
 .hero-words{position:relative;z-index:1;min-width:0}
-.hero h1{position:relative;font-size:clamp(33px,9.6vw,44px);line-height:1.2;text-wrap:initial}
+.hero h1{position:relative;font-size:calc(clamp(33px,9.6vw,44px)*var(--k,1));line-height:1.2;text-wrap:initial}
 .hero .w{display:inline-block;transform-origin:50% 60%}
-/* On a phone the last part of the heading has a line of its own, so the road always has room beside it. */
-@media(max-width:699px){.hero .w-end{display:table}}
+/* On a standing screen the last part of the heading has a line of its own, so the road always has room beside it. */
+@media(max-width:899px),(max-aspect-ratio:999/1000){.hero .w-end{display:table}}
 .laid{display:block;width:min(250px,62%);height:9px;margin-block:5px 8px;background:rgba(35,28,21,.13);clip-path:var(--torn)}
 .laid i{display:block;height:100%;background:var(--tape);transform-origin:0 50%}
 [dir=rtl] .laid i{transform-origin:100% 50%}
-.hero-text{font-size:15px;line-height:1.55;margin-block-end:10px;max-width:46ch}
-.hero .btn{min-height:46px;padding-block:5px}
+.hero-text{font-size:min(20px,calc(15px*var(--t,1)));line-height:1.55;margin-block-end:10px;max-width:46ch}
+.hero .btn{min-height:min(58px,calc(46px*var(--k,1)));padding-block:5px}
 .hero .btn-line{background:var(--paper)}
 .stage{display:grid;justify-items:center;min-width:0;--side:60vw;--photo:.53;--tall:1.25}
 .scene{position:relative;width:var(--side);aspect-ratio:1;direction:ltr;margin-block-start:calc(var(--side)*(var(--photo)*var(--tall) - .61))}
@@ -222,10 +222,10 @@ h1:focus-visible{outline:none}
 @keyframes road-in{from{opacity:0}}
 @media(max-width:899px){.front-b::before{height:20%}}
 .hero.is-short .hero-in,.hero.is-short .hero-words{display:contents}
-.hero.is-short .hero-in{display:flex;flex-direction:column;align-items:stretch}
+.hero.is-short .hero-in{display:flex;flex-direction:column;align-items:stretch;justify-content:space-evenly}
 .hero.is-short .hero-text{order:3}
 .hero.is-short .sticker>b{-webkit-line-clamp:1}
-@media(max-width:379px){.hero h1{font-size:32px}.hero-text{font-size:14.5px}.hero .btn{padding-inline:16px}}
+@media(max-width:379px){.hero h1{font-size:calc(32px*var(--k,1))}.hero-text{font-size:calc(14.5px*var(--t,1))}.hero .btn{padding-inline:16px}}
 
 /* the offers in piles */
 .piles{padding-block:52px 60px}
@@ -611,6 +611,21 @@ select,.f input:not([type=checkbox],[type=radio]),.f textarea{width:100%;border:
   .week:nth-child(n+3){display:block}
   .foot-in{grid-template-columns:1fr 1fr}
 }
+/* the banner on a lying screen: the words and the box side by side. stack.js sets the sizes; the same words are in ACROSS there */
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+  .hero-in{grid-template-columns:minmax(0,1fr) auto;gap:calc(var(--out,90px) + 28px);align-items:center;align-content:stretch;padding-block:clamp(14px,3.6vh,34px) clamp(10px,2.8vh,26px);padding-inline-end:max(var(--gap),calc(var(--out,90px) + 14px))}
+  .hero>.wrap{width:min(100%,max(1440px,76vw))}
+  .hero h1{font-size:calc(clamp(56px,7vw,112px)*var(--k,1));line-height:1.1}
+  .hero .w{display:table}
+  [lang=en] .hero h1{font-size:calc(clamp(50px,5.8vw,92px)*var(--k,1))}
+  .laid{height:13px;width:300px;margin-block:calc(14px*var(--t,1)) calc(18px*var(--t,1))}
+  .hero-text{font-size:calc(18.5px*var(--t,1));line-height:1.65;margin-block-end:calc(24px*var(--t,1))}
+  .hero .btn{min-height:calc(56px*var(--t,1))}
+  .stage{--side:min(39vw,560px,calc(100svh - 286px))}
+  .scene{margin-block-start:0}
+  .sticker{left:23.5%;right:23.5%;top:69.5%;bottom:8.5%;padding:0 3%;line-height:1.35}
+  .stage-run{margin-block-start:4px}
+}
 @media(min-width:900px){
   .app-ways{grid-template-columns:repeat(auto-fit,minmax(360px,1fr));align-items:start}
   .only-wide{display:block!important}
@@ -623,17 +638,6 @@ select,.f input:not([type=checkbox],[type=radio]),.f textarea{width:100%;border:
   .toast{inset-block-start:60px}
   .wa-float{bottom:22px;inset-inline-end:22px;width:58px;height:58px}
   .foot-end{padding-block-end:18px}
-  .hero-in{grid-template-columns:minmax(0,1fr) auto;gap:clamp(40px,7vw,130px);align-items:center;padding-block:34px 26px;padding-inline-end:clamp(70px,9vw,150px)}
-  .hero h1{font-size:clamp(56px,7vw,112px);line-height:1.1}
-  .hero .w{display:table}
-  [lang=en] .hero h1{font-size:clamp(50px,5.8vw,92px)}
-  .laid{height:13px;width:300px;margin-block:14px 18px}
-  .hero-text{font-size:18.5px;line-height:1.7;margin-block-end:24px}
-  .hero .btn{min-height:56px}
-  .stage{--side:min(39vw,560px,calc(100svh - 286px))}
-  .scene{min-width:330px;margin-block-start:0}
-  .sticker{left:23.5%;right:23.5%;top:69.5%;bottom:8.5%;padding:0 3%;line-height:1.35}
-  .stage-run{margin-block-start:4px}
   .piles{padding-block:84px 92px}
   .pile-row{gap:clamp(40px,6vw,110px);margin-block-start:34px}
   .pile-tag b{font-size:128px}
@@ -688,7 +692,6 @@ select,.f input:not([type=checkbox],[type=radio]),.f textarea{width:100%;border:
   .consent p{flex:1}.consent .btns{margin:0}.consent .btn{flex:none}
 }
 @media(min-width:1240px){.cells{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-height:700px) and (min-width:900px){.hero h1{font-size:clamp(46px,5.6vw,76px)}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
