@@ -1,0 +1,73 @@
+{
+  "name": "هومي هوم",
+  "short_name": "هومي هوم",
+  "description": "بضائع أوروبية لمستلزمات المنزل، من معرض هومي هوم في إربد.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#d9b384",
+  "theme_color": "#d9b384",
+  "categories": [
+    "shopping"
+  ],
+  "icons": [
+    {
+      "src": "assets/brand/app-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/brand/app-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/brand/app-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "العروض",
+      "url": "./#/offers",
+      "icons": [
+        {
+          "src": "assets/brand/app-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "المنتجات",
+      "url": "./#/shop",
+      "icons": [
+        {
+          "src": "assets/brand/app-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "السلة",
+      "url": "./#/bag",
+      "icons": [
+        {
+          "src": "assets/brand/app-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    }
+  ]
+}

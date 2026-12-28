@@ -133,7 +133,7 @@ h1:focus-visible{outline:none}
 .leaf nav [aria-current]{background:var(--tape)}
 .leaf-cats{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;font-weight:700;font-size:15.5px}
 .leaf-cats a{padding-block:9px;border-block-end:1.5px solid rgba(35,28,21,.35)}
-.leaf-end{margin-block-start:auto;padding-block-start:20px;display:grid}
+.leaf-end{margin-block-start:auto;padding-block-start:20px;display:grid;gap:10px}
 
 .dock{position:fixed;inset-inline:0;bottom:0;z-index:45;display:grid;grid-template-columns:repeat(5,1fr);background:var(--paper);border-block-start:var(--line);padding-block-end:env(safe-area-inset-bottom)}
 .dock a{display:grid;justify-items:center;padding:7px 0 5px;font-size:12.5px;line-height:1.45}
@@ -519,6 +519,28 @@ select,.f input:not([type=checkbox],[type=radio]),.f textarea{width:100%;border:
 .plain ul{display:grid;gap:8px}
 .plain a{text-decoration:underline}
 
+/* the shop as an app: the strip at the end of the home page, the page with the steps, the way back */
+.app-icon{flex:none;border:var(--line);background:var(--paper)}
+.app-band{background:var(--tape)}
+.app-band-in{display:grid;grid-template-columns:auto 1fr;gap:14px 18px;align-items:center;padding-block:26px 30px}
+.app-band h2{font-size:clamp(25px,3vw,38px)}
+.app-band .btn{grid-column:1/-1;justify-self:start}
+.app-band .btn-ink::before{background:var(--paper)}
+.app-head{display:flex;align-items:center;gap:18px;margin-block-end:28px}
+.app-now{margin-block-end:30px}
+.app-now p{margin-block-start:10px;color:var(--ink-2)}
+.app-out{border:var(--line);border-block-start:8px solid var(--tape);padding:16px 18px 18px;margin-block-end:30px;max-width:760px}
+.app-out b{display:block}
+.app-link{font-weight:700;overflow-wrap:anywhere;margin-block:10px 14px}
+.app-ways{display:grid;gap:26px;max-width:1100px}
+.app-way{border:3px solid var(--ink);padding:20px clamp(16px,3vw,34px) 10px}
+.app-way li{display:flex;align-items:center;gap:16px;padding-block:13px}
+.app-way li+li{border-block-start:1.5px solid rgba(35,28,21,.25)}
+.app-step{flex:none;display:grid;place-items:center;width:56px;height:52px;background:var(--kraft);background-image:var(--flute);box-shadow:inset 0 5px var(--tape)}
+.app-step .ic{width:27px;height:27px;margin-block-start:5px}
+.go-back{margin-inline:-9px -8px}
+.go-back+.brand{margin-inline-end:auto}
+
 /* another page */
 .is-leaving-page #main{opacity:0;transform:translateY(-8px);transition:opacity .16s ease-in,transform .16s ease-in;pointer-events:none}
 .is-fresh{animation:page-up .5s cubic-bezier(.22,1,.36,1) backwards}
@@ -553,6 +575,7 @@ select,.f input:not([type=checkbox],[type=radio]),.f textarea{width:100%;border:
   .pile-row.n2{grid-template-columns:1fr 1fr}
   .crate-row{grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 20px}
   .crate b{font-size:23px}
+  .app-band-in{grid-template-columns:auto 1fr auto}.app-band .btn{grid-column:auto}
   .ship{grid-template-columns:1fr 1fr}
   .ship>.ship-to{border-block-start:0;border-inline-start:3px solid var(--ink)}
   .ship>.ship-hours,.ship>.ship-marks{grid-column:1/-1}
@@ -563,6 +586,7 @@ select,.f input:not([type=checkbox],[type=radio]),.f textarea{width:100%;border:
   .foot-in{grid-template-columns:1fr 1fr}
 }
 @media(min-width:900px){
+  .app-ways{grid-template-columns:repeat(auto-fit,minmax(360px,1fr));align-items:start}
   .only-wide{display:block!important}
   a.only-wide,.tool.only-wide{display:inline-grid!important}
   form.only-wide{display:flex!important}
